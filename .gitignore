@@ -1,4 +1,4 @@
-﻿# Python virtual environments
+# Python virtual environments
 .venv/
 venv/
 env/
@@ -49,3 +49,6 @@ artifacts/*
 !reports/.gitkeep
 !models/.gitkeep
 !artifacts/.gitkeep
+
+# Python package metadata
+*.egg-info/

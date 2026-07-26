@@ -1,0 +1,86 @@
+{
+  "terminal": {
+    "path": null,
+    "login_env": null,
+    "password_env": null,
+    "server_env": null,
+    "timeout_ms": 60000,
+    "portable": false
+  },
+  "symbols": [
+    {
+      "canonical": "EURUSD",
+      "mt5": "EURUSD",
+      "enabled": true,
+      "target": true,
+      "dxy_weight": -0.576,
+      "pip_size": 0.0001
+    },
+    {
+      "canonical": "XAUUSD",
+      "mt5": "XAUUSD",
+      "enabled": true,
+      "target": true,
+      "dxy_weight": null,
+      "pip_size": 0.01
+    },
+    {
+      "canonical": "USDJPY",
+      "mt5": "USDJPY",
+      "enabled": true,
+      "target": false,
+      "dxy_weight": 0.136,
+      "pip_size": 0.01
+    },
+    {
+      "canonical": "GBPUSD",
+      "mt5": "GBPUSD",
+      "enabled": true,
+      "target": false,
+      "dxy_weight": -0.119,
+      "pip_size": 0.0001
+    },
+    {
+      "canonical": "USDCAD",
+      "mt5": "USDCAD",
+      "enabled": true,
+      "target": false,
+      "dxy_weight": 0.091,
+      "pip_size": 0.0001
+    },
+    {
+      "canonical": "USDSEK",
+      "mt5": "USDSEK",
+      "enabled": true,
+      "target": false,
+      "dxy_weight": 0.042,
+      "pip_size": 0.0001
+    },
+    {
+      "canonical": "USDCHF",
+      "mt5": "USDCHF",
+      "enabled": true,
+      "target": false,
+      "dxy_weight": 0.036,
+      "pip_size": 0.0001
+    }
+  ],
+  "timeframes": {
+    "enabled": [
+      "M5",
+      "M15",
+      "H1"
+    ]
+  },
+  "history": {
+    "anchor_timeframe": "M15",
+    "target_m15_bars": 50000,
+    "minimum_m15_bars": 30000,
+    "drop_incomplete_last_bar": true
+  },
+  "storage": {
+    "raw_dir": "data/raw",
+    "processed_dir": "data/processed",
+    "format": "parquet"
+  }
+}

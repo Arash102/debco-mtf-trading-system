@@ -1,4 +1,4 @@
-﻿from debco_mtf import __version__
+from debco_mtf import __version__
 
 
 def test_package_version() -> None:

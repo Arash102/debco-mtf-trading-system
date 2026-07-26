@@ -3,10 +3,13 @@
 venv/
 env/
 
-# Python cache
+# Python cache and build output
 __pycache__/
 *.py[cod]
 *.pyd
+*.egg-info/
+build/
+dist/
 
 # Test and quality caches
 .pytest_cache/
@@ -23,6 +26,10 @@ htmlcov/
 .env
 .env.*
 !.env.example
+
+# Local runtime configuration
+configs/data_config.json
+configs/*.local.json
 
 # Logs
 *.log
@@ -49,6 +56,3 @@ artifacts/*
 !reports/.gitkeep
 !models/.gitkeep
 !artifacts/.gitkeep
-
-# Python package metadata
-*.egg-info/

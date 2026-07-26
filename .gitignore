@@ -1,0 +1,51 @@
+﻿# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Test and quality caches
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Generated data
+data/raw/*
+data/processed/*
+data/research/*
+
+# Generated reports
+reports/*
+
+# Model artifacts
+models/*
+artifacts/*
+*.joblib
+*.pkl
+*.parquet
+
+# Keep directory placeholders
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/research/.gitkeep
+!reports/.gitkeep
+!models/.gitkeep
+!artifacts/.gitkeep

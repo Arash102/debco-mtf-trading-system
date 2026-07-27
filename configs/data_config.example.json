@@ -81,6 +81,7 @@
   "storage": {
     "raw_dir": "data/raw",
     "processed_dir": "data/processed",
+    "reports_dir": "reports/data_audit",
     "format": "parquet"
   }
 }

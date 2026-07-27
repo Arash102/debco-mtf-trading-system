@@ -78,6 +78,11 @@
     "minimum_m15_bars": 30000,
     "drop_incomplete_last_bar": true
   },
+  "alignment": {
+    "component_tolerance_bars": 1,
+    "minimum_coverage_ratio": 0.95,
+    "renormalize_eurusd_excluded_weights": true
+  },
   "storage": {
     "raw_dir": "data/raw",
     "processed_dir": "data/processed",

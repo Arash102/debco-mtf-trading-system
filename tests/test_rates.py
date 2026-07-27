@@ -1,8 +1,6 @@
 """Tests for rate conversion and causal time-window filtering."""
 
-from datetime import datetime, timezone
-
-import pandas as pd
+from datetime import datetime, timedelta, timezone
 
 from debco_mtf.data.rates import (
     filter_closed_bars,
@@ -54,7 +52,7 @@ def test_incomplete_last_bar_is_removed() -> None:
     filtered = filter_closed_bars(
         frame,
         timeframe="M5",
-        now_utc=third_open + pd.Timedelta("5min"),
+        now_utc=third_open + timedelta(minutes=5),
     )
 
     assert len(filtered) == 3

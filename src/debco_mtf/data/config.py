@@ -6,7 +6,13 @@ import json
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_validator,
+    model_validator,
+)
 
 TimeframeName = Literal["M5", "M15", "H1"]
 
@@ -72,6 +78,18 @@ class HistoryConfig(StrictBaseModel):
         return self
 
 
+class AlignmentConfig(StrictBaseModel):
+    """Causal cross-symbol alignment and DXY construction settings."""
+
+    component_tolerance_bars: int = Field(default=1, ge=0, le=3)
+    minimum_coverage_ratio: float = Field(
+        default=0.95,
+        ge=0.0,
+        le=1.0,
+    )
+    renormalize_eurusd_excluded_weights: bool = True
+
+
 class StorageConfig(StrictBaseModel):
     """Local data-storage settings."""
 
@@ -88,6 +106,7 @@ class DataConfig(StrictBaseModel):
     symbols: list[SymbolConfig]
     timeframes: TimeframesConfig
     history: HistoryConfig
+    alignment: AlignmentConfig = Field(default_factory=AlignmentConfig)
     storage: StorageConfig
 
     @model_validator(mode="after")
@@ -140,6 +159,14 @@ class DataConfig(StrictBaseModel):
         """Return enabled DXY components."""
 
         return [symbol for symbol in self.enabled_symbols if symbol.dxy_weight is not None]
+
+    def symbol_by_canonical(self, canonical: str) -> SymbolConfig:
+        """Return one configured symbol by canonical name."""
+
+        for symbol in self.symbols:
+            if symbol.canonical == canonical:
+                return symbol
+        raise KeyError(f"Unknown canonical symbol: {canonical}")
 
 
 def load_data_config(path: str | Path) -> DataConfig:

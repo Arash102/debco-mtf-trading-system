@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import MetaTrader5 as mt5
@@ -181,4 +181,4 @@ def test_manifest_uses_half_open_common_window(
     ).run()
 
     assert result.common_end_exclusive_utc > result.common_start_utc
-    assert (result.common_end_exclusive_utc - result.common_start_utc) == pd.Timedelta("180min")
+    assert (result.common_end_exclusive_utc - result.common_start_utc) == timedelta(minutes=180)

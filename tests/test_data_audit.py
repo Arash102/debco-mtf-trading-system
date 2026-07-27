@@ -1,5 +1,7 @@
 """Tests for OHLCV data-quality auditing."""
 
+from datetime import timedelta
+
 import pandas as pd
 
 from debco_mtf.data.audit import audit_rate_frame
@@ -63,7 +65,7 @@ def test_duplicate_timestamp_is_critical() -> None:
 
 def test_gap_is_reported_but_not_critical() -> None:
     frame = build_frame()
-    frame.loc[2, "time"] = frame.loc[1, "time"] + pd.Timedelta("30min")
+    frame.loc[2, "time"] = frame.loc[1, "time"] + timedelta(minutes=30)
 
     audit, gaps = audit_rate_frame(
         frame,
